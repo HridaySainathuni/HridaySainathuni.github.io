@@ -129,13 +129,14 @@
     "problem": "A job queue has to keep going when a worker crashes or a node dies. Jobs must run once, or at least once, and never vanish silently.",
     "built": [
       "You enqueue a job and a worker leases it, acks it when done, or nacks it to try again. The same idempotency key twice never creates a duplicate job.",
-      "A leased job that is never acked becomes available again after its lease timeout, so a crashed worker never loses the job."
+      "A leased job that is never acked becomes available again after its lease timeout, so a crashed worker never loses the job.",
+      "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight."
     ],
     "highlights": [
       "Single-node queue with enqueue, lease, ack, and nack",
       "Idempotency keys stop duplicate jobs",
-      "Lease timeouts re-queue a job that is never acked",
-      "5 tests with the race detector, vet and gofmt clean"
+      "BoltDB persistence, a restart resumes the queue",
+      "9 tests with the race detector, vet and gofmt clean"
     ],
     "decisions": [
       {
@@ -150,7 +151,7 @@
       },
       {
         "name": "Persistence",
-        "done": false
+        "done": true
       },
       {
         "name": "Raft replication",
@@ -174,7 +175,8 @@
       }
     ],
     "stack": [
-      "Go"
+      "Go",
+      "BoltDB"
     ],
     "links": {
       "repo": "https://github.com/HridaySainathuni/go-job-queue"
