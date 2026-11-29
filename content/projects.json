@@ -130,13 +130,14 @@
     "built": [
       "You enqueue a job and a worker leases it, acks it when done, or nacks it to try again. The same idempotency key twice never creates a duplicate job.",
       "A leased job that is never acked becomes available again after its lease timeout, so a crashed worker never loses the job.",
-      "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight."
+      "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight.",
+      "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate."
     ],
     "highlights": [
       "Single-node queue with enqueue, lease, ack, and nack",
-      "Idempotency keys stop duplicate jobs",
       "BoltDB persistence, a restart resumes the queue",
-      "9 tests with the race detector, vet and gofmt clean"
+      "Raft replication across three nodes, followers reject writes",
+      "11 tests with the race detector, vet and gofmt clean"
     ],
     "decisions": [
       {
@@ -155,7 +156,7 @@
       },
       {
         "name": "Raft replication",
-        "done": false
+        "done": true
       },
       {
         "name": "Leases and retries",
@@ -176,7 +177,8 @@
     ],
     "stack": [
       "Go",
-      "BoltDB"
+      "BoltDB",
+      "hashicorp/raft"
     ],
     "links": {
       "repo": "https://github.com/HridaySainathuni/go-job-queue"
