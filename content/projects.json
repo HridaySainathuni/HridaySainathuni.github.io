@@ -237,5 +237,56 @@
       "repo": "https://github.com/HridaySainathuni/lora-skill-extractor"
     },
     "updated": "2026-11"
+  },
+  {
+    "slug": "cpp-cache-server",
+    "title": "C++ Cache Server",
+    "status": "shipped",
+    "featured": false,
+    "summary": "An in-memory cache server in C++ with a custom hash map, lock striping, and benchmarks against a naive mutex version.",
+    "problem": "A cache behind one mutex serializes every request when threads pile up. The fix is a custom hash map with sharded locking, so independent keys never wait on each other.",
+    "built": [
+      "The cache core is a custom open-addressing hash map with linear probing and tombstones, with an LRU cache on top. No std library map backs it.",
+      "Sixteen stripes each carry their own mutex, so concurrent gets and puts on different keys run in parallel. LFU eviction is configurable alongside LRU.",
+      "A benchmark harness measures the striped cache against a naive single-mutex version on the same workload. At 8 threads the striped cache runs about 4.2x faster."
+    ],
+    "highlights": [
+      "Custom open-addressing hash map, no std map backing",
+      "16 lock stripes, per-stripe LRU or LFU",
+      "About 4.2x faster than a naive mutex at 8 threads",
+      "42 tests passing via ctest"
+    ],
+    "decisions": [
+      {
+        "title": "Custom hash map design",
+        "body": "Open addressing with linear probing stores entries in one flat array, which is cache-friendly for the hot get and put path. The table doubles past a 0.7 load factor, and tombstones let erases reuse slots without breaking lookups."
+      },
+      {
+        "title": "Lock striping design",
+        "body": "Each stripe is an independent single-threaded cache behind its own mutex, so operations on different keys run in parallel. The cost is eviction quality: a stripe can evict an entry more valuable than one in another stripe, but with a uniform hash the loss is small."
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Cache core",
+        "done": true
+      },
+      {
+        "name": "Concurrency and benchmarks",
+        "done": true
+      },
+      {
+        "name": "Profiling and writeup",
+        "done": true
+      }
+    ],
+    "stack": [
+      "C++",
+      "CMake"
+    ],
+    "links": {
+      "repo": "https://github.com/HridaySainathuni/cpp-cache-server"
+    },
+    "updated": "2026-12"
   }
 ]
