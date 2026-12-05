@@ -58,13 +58,14 @@
   {
     "slug": "judgecheck",
     "title": "JudgeCheck",
-    "status": "in-progress",
+    "status": "shipped",
     "featured": false,
     "summary": "A toolkit for checking whether LLM judges are reliable. It loads JSONL and LangSmith trace exports into one shared record type for scoring.",
     "problem": "An LLM judge can score a good answer as bad and sound confident doing it. Before you trust a judge, you need to know how reliable it is.",
     "built": [
       "It loads JSONL trace files and LangSmith dataset exports into one shared record type, so the same traces can be scored by any judge.",
-      "Two judges score each trace through the same Judge protocol: one for relevance and one for grounding. Each takes a trace and returns a verdict plus a rationale, with the prompt and model configurable."
+      "Two judges score each trace through the same Judge protocol: one for relevance and one for grounding. Each takes a trace and returns a verdict plus a rationale, with the prompt and model configurable.",
+      "It installs cleanly with pip, and the judgecheck command runs after install, so the CLI works straight from a fresh environment."
     ],
     "highlights": [
       "Reliability checks: perturbation stability and cross-judge agreement with Cohen's kappa",
@@ -109,7 +110,7 @@
       },
       {
         "name": "Packaging",
-        "done": false
+        "done": true
       }
     ],
     "stack": [
@@ -118,7 +119,7 @@
     "links": {
       "repo": "https://github.com/HridaySainathuni/judgecheck"
     },
-    "updated": "2026-11"
+    "updated": "2026-12"
   },
   {
     "slug": "go-job-queue",
@@ -131,13 +132,14 @@
       "You enqueue a job and a worker leases it, acks it when done, or nacks it to try again. The same idempotency key twice never creates a duplicate job.",
       "A leased job that is never acked becomes available again after its lease timeout, so a crashed worker never loses the job.",
       "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight.",
-      "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate."
+      "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate.",
+      "A leased job that is never acked retries with exponential backoff, and after 3 failed attempts it moves to a dead-letter queue instead of looping forever."
     ],
     "highlights": [
       "Single-node queue with enqueue, lease, ack, and nack",
-      "BoltDB persistence, a restart resumes the queue",
+      "Leases, retries, and a dead-letter queue",
       "Raft replication across three nodes, followers reject writes",
-      "11 tests with the race detector, vet and gofmt clean"
+      "16 tests with the race detector, vet and gofmt clean"
     ],
     "decisions": [
       {
@@ -160,7 +162,7 @@
       },
       {
         "name": "Leases and retries",
-        "done": false
+        "done": true
       },
       {
         "name": "Metrics",
@@ -183,7 +185,7 @@
     "links": {
       "repo": "https://github.com/HridaySainathuni/go-job-queue"
     },
-    "updated": "2026-11"
+    "updated": "2026-12"
   },
   {
     "slug": "lora-skill-extractor",
