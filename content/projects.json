@@ -133,13 +133,14 @@
       "A leased job that is never acked becomes available again after its lease timeout, so a crashed worker never loses the job.",
       "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight.",
       "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate.",
-      "A leased job that is never acked retries with exponential backoff, and after 3 failed attempts it moves to a dead-letter queue instead of looping forever."
+      "A leased job that is never acked retries with exponential backoff, and after 3 failed attempts it moves to a dead-letter queue instead of looping forever.",
+      "Prometheus counters track enqueue, lease, ack, nack, dead-letter, and lease-expiration events, with a queue-depth gauge served at /metrics on port 9090."
     ],
     "highlights": [
       "Single-node queue with enqueue, lease, ack, and nack",
       "Leases, retries, and a dead-letter queue",
       "Raft replication across three nodes, followers reject writes",
-      "16 tests with the race detector, vet and gofmt clean"
+      "Prometheus metrics at /metrics, 21 tests with the race detector"
     ],
     "decisions": [
       {
@@ -166,7 +167,7 @@
       },
       {
         "name": "Metrics",
-        "done": false
+        "done": true
       },
       {
         "name": "Load and chaos tests",
