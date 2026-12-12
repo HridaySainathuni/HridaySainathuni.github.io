@@ -188,24 +188,30 @@
       "repo": "https://github.com/HridaySainathuni/go-job-queue"
     },
     "updated": "2026-12",
-    "results": [
-      {
-        "label": "Throughput, 1 worker",
-        "value": "16,619 jobs/s"
-      },
-      {
-        "label": "Throughput, 32 workers",
-        "value": "9,624 jobs/s"
-      },
-      {
-        "label": "Leader-kill recovery",
-        "value": "1,917 ms"
-      },
-      {
-        "label": "Jobs lost in chaos tests",
-        "value": "0"
-      }
-    ]
+    "results": {
+      "columns": [
+        "Test",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Throughput, 1 worker",
+          "16,619 jobs/s"
+        ],
+        [
+          "Throughput, 32 workers",
+          "9,624 jobs/s"
+        ],
+        [
+          "Leader-kill recovery",
+          "1,917 ms"
+        ],
+        [
+          "Jobs lost in chaos tests",
+          "0"
+        ]
+      ]
+    }
   },
   {
     "slug": "lora-skill-extractor",
