@@ -134,13 +134,14 @@
       "Jobs persist to disk with BoltDB, so a restart resumes the queue where it left off instead of dropping everything in flight.",
       "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate.",
       "A leased job that is never acked retries with exponential backoff, and after 3 failed attempts it moves to a dead-letter queue instead of looping forever.",
-      "Prometheus counters track enqueue, lease, ack, nack, dead-letter, and lease-expiration events, with a queue-depth gauge served at /metrics on port 9090."
+      "Prometheus counters track enqueue, lease, ack, nack, dead-letter, and lease-expiration events, with a queue-depth gauge served at /metrics on port 9090.",
+      "Load tests measure throughput and latency at 1, 8, and 32 workers, and chaos tests kill the leader, kill a follower, partition a node, and restart mid-lease with no job lost or completed twice."
     ],
     "highlights": [
-      "Single-node queue with enqueue, lease, ack, and nack",
-      "Leases, retries, and a dead-letter queue",
       "Raft replication across three nodes, followers reject writes",
-      "Prometheus metrics at /metrics, 21 tests with the race detector"
+      "Leases, retries, dead-letter queue, and Prometheus metrics",
+      "16,619 jobs per second at 1 worker, exactly once at 32 workers",
+      "Chaos tests pass: leader kill recovers in 1,917 ms"
     ],
     "decisions": [
       {
@@ -171,7 +172,7 @@
       },
       {
         "name": "Load and chaos tests",
-        "done": false
+        "done": true
       },
       {
         "name": "Design writeup",
@@ -186,7 +187,25 @@
     "links": {
       "repo": "https://github.com/HridaySainathuni/go-job-queue"
     },
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "results": [
+      {
+        "label": "Throughput, 1 worker",
+        "value": "16,619 jobs/s"
+      },
+      {
+        "label": "Throughput, 32 workers",
+        "value": "9,624 jobs/s"
+      },
+      {
+        "label": "Leader-kill recovery",
+        "value": "1,917 ms"
+      },
+      {
+        "label": "Jobs lost in chaos tests",
+        "value": "0"
+      }
+    ]
   },
   {
     "slug": "lora-skill-extractor",
