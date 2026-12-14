@@ -124,7 +124,7 @@
   {
     "slug": "go-job-queue",
     "title": "Go Job Queue",
-    "status": "in-progress",
+    "status": "shipped",
     "featured": false,
     "summary": "A distributed job queue in Go with at-least-once delivery. It starts as a single-node queue and grows into a three-node replicated cluster.",
     "problem": "A job queue has to keep going when a worker crashes or a node dies. Jobs must run once, or at least once, and never vanish silently.",
@@ -176,7 +176,7 @@
       },
       {
         "name": "Design writeup",
-        "done": false
+        "done": true
       }
     ],
     "stack": [
@@ -185,7 +185,8 @@
       "hashicorp/raft"
     ],
     "links": {
-      "repo": "https://github.com/HridaySainathuni/go-job-queue"
+      "repo": "https://github.com/HridaySainathuni/go-job-queue",
+      "writeup": "https://github.com/HridaySainathuni/go-job-queue/blob/main/DESIGN.md"
     },
     "updated": "2026-12",
     "results": {
