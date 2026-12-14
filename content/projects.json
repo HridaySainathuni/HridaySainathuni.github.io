@@ -135,7 +135,8 @@
       "Enqueue replicates through the Raft log to all three nodes, and only the leader accepts writes. A follower turns an enqueue away instead of taking a job it cannot replicate.",
       "A leased job that is never acked retries with exponential backoff, and after 3 failed attempts it moves to a dead-letter queue instead of looping forever.",
       "Prometheus counters track enqueue, lease, ack, nack, dead-letter, and lease-expiration events, with a queue-depth gauge served at /metrics on port 9090.",
-      "Load tests measure throughput and latency at 1, 8, and 32 workers, and chaos tests kill the leader, kill a follower, partition a node, and restart mid-lease with no job lost or completed twice."
+      "Load tests measure throughput and latency at 1, 8, and 32 workers, and chaos tests kill the leader, kill a follower, partition a node, and restart mid-lease with no job lost or completed twice.",
+      "A Grafana dashboard and Prometheus scrape config ship in deploy/, with panels for job rates, queue depth by state, dead letters, and lease expirations."
     ],
     "highlights": [
       "Raft replication across three nodes, followers reject writes",
