@@ -318,5 +318,100 @@
       "repo": "https://github.com/HridaySainathuni/cpp-cache-server"
     },
     "updated": "2026-12"
+  },
+  {
+    "slug": "ads-ranking-pipeline",
+    "title": "Ads Ranking Pipeline",
+    "status": "shipped",
+    "featured": false,
+    "summary": "An end-to-end ads ranking system with Spark features, CTR models, ONNX serving, an auction, and a simulated A/B test checked against a known click model.",
+    "problem": "Public click logs cannot answer whether ranking with a new model makes people click more or raises revenue. A synthetic marketplace with a known click model lets every step from features to the A/B readout be checked against the truth.",
+    "built": [
+      "Spark builds point-in-time features from impression and content view logs, with 7-day aggregates that use only prior days, plus an online feature store snapshot for serving.",
+      "Spark ML logistic regression and calibrated gradient-boosted trees predict click-through rate. The server tree model reaches 0.806 AUC against a 0.838 ceiling from the true click probability.",
+      "Server and mobile tree models export to ONNX and serve behind a FastAPI rank endpoint with an eCPM auction and generalized second-price pricing. The full request with 20 candidates takes 0.28 ms at p50 inside the service.",
+      "A simulated A/B test splits users by id hash. Treatment lifts click-through rate 72.2 percent and revenue 17.5 percent, with sample ratio, CUPED, and A/A checks in the analysis."
+    ],
+    "highlights": [
+      "0.806 AUC, ceiling 0.838 from the true click model",
+      "Simulated A/B test: CTR up 72.2 percent, revenue up 17.5 percent",
+      "ONNX serving, rank request 0.28 ms at p50",
+      "Point-in-time Spark features, no leakage by construction"
+    ],
+    "decisions": [
+      {
+        "title": "Simulated marketplace with known truth",
+        "body": "The click model is known, so offline metrics and the A/B readout can be compared with a ceiling instead of only with each other. The cost is realism: the lift is large because the control policy has no personalization."
+      },
+      {
+        "title": "Calibrated trees for auction prices",
+        "body": "Auction prices depend on predicted CTR itself, so the tree model is calibrated with isotonic regression on a held-out day. Ranking quality alone would not keep prices honest."
+      },
+      {
+        "title": "Point-in-time features",
+        "body": "Every feature for an impression on day d uses only days d-7 to d-1. That removes leakage by construction and matches what serving can know at request time."
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Simulated marketplace and logs",
+        "done": true
+      },
+      {
+        "name": "Spark feature pipeline",
+        "done": true
+      },
+      {
+        "name": "CTR models and calibration",
+        "done": true
+      },
+      {
+        "name": "ONNX serving and auction",
+        "done": true
+      },
+      {
+        "name": "A/B test analysis",
+        "done": true
+      }
+    ],
+    "stack": [
+      "Python",
+      "PySpark",
+      "scikit-learn",
+      "ONNX Runtime",
+      "FastAPI"
+    ],
+    "links": {
+      "repo": "https://github.com/HridaySainathuni/ads-ranking-pipeline"
+    },
+    "results": {
+      "columns": [
+        "Test",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Server model AUC",
+          "0.806"
+        ],
+        [
+          "True-model ceiling AUC",
+          "0.838"
+        ],
+        [
+          "A/B click-through rate lift",
+          "+72.2 percent"
+        ],
+        [
+          "A/B revenue lift",
+          "+17.5 percent"
+        ],
+        [
+          "Rank request p50, 20 candidates",
+          "0.28 ms"
+        ]
+      ]
+    },
+    "updated": "2026-12"
   }
 ]
