@@ -224,7 +224,8 @@
     "problem": "Matching a resume to a job posting means knowing which skills the posting asks for. A big API model can do it, but it costs money and time on every call.",
     "built": [
       "It collects public job postings and splits them into train and test sets with a fixed seed.",
-      "A heuristic pass labels each posting with skills from a curated keyword list, marked as a first pass and not ground truth."
+      "A heuristic pass labels each posting with skills from a curated keyword list, marked as a first pass and not ground truth.",
+      "LoRA training completed on a free Colab T4: Qwen2.5-1.5B, 3 epochs, final loss 0.7335, 18.5M trainable parameters. Adapter weights live in Drive, raw log in the repo. No eval yet, so this proves the pipeline, not extraction quality."
     ],
     "highlights": [
       "16 real job postings collected from a public API",
@@ -249,7 +250,7 @@
       },
       {
         "name": "LoRA training",
-        "done": false
+        "done": true
       },
       {
         "name": "vLLM serving",
@@ -266,7 +267,7 @@
     "links": {
       "repo": "https://github.com/HridaySainathuni/lora-skill-extractor"
     },
-    "updated": "2026-11"
+    "updated": "2026-12"
   },
   {
     "slug": "cpp-cache-server",
