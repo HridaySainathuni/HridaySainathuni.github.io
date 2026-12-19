@@ -333,13 +333,14 @@
       "Server and mobile tree models export to ONNX and serve behind a FastAPI rank endpoint with an eCPM auction and generalized second-price pricing. The full request with 20 candidates takes 0.28 ms at p50 inside the service.",
       "A simulated A/B test splits users by id hash. Treatment lifts click-through rate 72.2 percent and revenue 17.5 percent, with sample ratio, CUPED, and A/A checks in the analysis.",
       "A DLRM-style deep ranker with ID embeddings and pairwise interactions trains with PyTorch DistributedDataParallel across 2 processes and reaches 0.801 AUC. A test checks 2-process DDP ends with the same weights as single-process training, and a scaling benchmark shows the large model at 1.36x speedup on 2 processes while the small model slows down.",
-      "Serving load test at 1 to 64 concurrent clients: 311 requests per second at one client, flat throughput with latency climbing under concurrency, zero errors. One Python process is the bottleneck, stated plainly in the README."
+      "Serving load test at 1 to 64 concurrent clients: 311 requests per second at one client, flat throughput with latency climbing under concurrency, zero errors. One Python process is the bottleneck, stated plainly in the README.",
+      "Always-valid sequential A/B testing with a mixture sequential probability ratio test lets you peek after every batch and stop early without inflating false positives. In simulation, naive repeated t-test peeking reached a 32.7 percent false-positive rate versus 1.9 percent for the always-valid mSPRT, with power 76.8 percent versus 94.3 percent for a single final read."
     ],
     "highlights": [
       "0.806 AUC, ceiling 0.838 from the true click model",
       "Deep ranker with PyTorch DDP, 0.801 AUC, equivalence tested",
       "Simulated A/B test: CTR up 72.2 percent, revenue up 17.5 percent",
-      "ONNX serving and point-in-time Spark features"
+      "Always-valid sequential testing, simulated false positives 1.9 percent versus 32.7 percent for naive peeking"
     ],
     "decisions": [
       {
@@ -353,6 +354,10 @@
       {
         "title": "Point-in-time features",
         "body": "Every feature for an impression on day d uses only days d-7 to d-1. That removes leakage by construction and matches what serving can know at request time."
+      },
+      {
+        "title": "Always-valid sequential testing over alpha spending",
+        "body": "Alpha spending needs the number and timing of looks fixed in advance. The mSPRT guarantee holds at any look, including unplanned ones, which matches how experiment dashboards are actually read. The cost is lower power and a wider confidence sequence, both measured in simulation."
       }
     ],
     "milestones": [
@@ -382,6 +387,10 @@
       },
       {
         "name": "Serving load test",
+        "done": true
+      },
+      {
+        "name": "Always-valid sequential A/B testing",
         "done": true
       }
     ],
@@ -429,6 +438,14 @@
         [
           "DDP speedup, large model, 2 processes",
           "1.36x"
+        ],
+        [
+          "Simulated false positives, naive peeking versus always-valid mSPRT",
+          "32.7 percent versus 1.9 percent"
+        ],
+        [
+          "Simulated power, always-valid versus single final read",
+          "76.8 percent versus 94.3 percent"
         ]
       ]
     },
