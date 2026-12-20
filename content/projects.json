@@ -455,5 +455,64 @@
       ]
     },
     "updated": "2026-12"
+  },
+  {
+    "slug": "toolgate-mcp",
+    "title": "ToolGate",
+    "status": "in-progress",
+    "featured": false,
+    "summary": "A proxy between agents and MCP servers that adds policy, tracing, record and replay, and fault injection, plus a benchmark of how agents break when tools misbehave.",
+    "problem": "Tool outputs are an untrusted input channel. Prompt injection rides in through them, and real MCP servers time out, change schemas, and return malformed JSON. ToolGate measures how much task success drops under each fault and how much a policy layer recovers.",
+    "built": [
+      "Design doc pins MCP spec 2026-07-28 and the official Go SDK v1.9.1, with older spec revisions accepted and forwarded unchanged. No version translation.",
+      "Benchmark harness in stdlib-only Python: versioned JSON task suites with strict validation, fake agent setups, a deterministic runner, and Wilson intervals with exact-value tests. Fake smoke runs are labelled fake and cost nothing."
+    ],
+    "highlights": [
+      "MCP spec 2026-07-28 pinned, older revisions forwarded unchanged",
+      "Benchmark harness with Wilson intervals, deterministic fake runs"
+    ],
+    "decisions": [
+      {
+        "title": "Pin the newest spec, forward the rest",
+        "body": "The 2026-07-28 revision removed the initialize handshake, but deployed clients still speak older revisions. The pin governs what gets built and tested first. Acceptance governs what gets forwarded."
+      },
+      {
+        "title": "Stdlib-only benchmark harness",
+        "body": "The harness runs offline against recorded and fake agents with nothing installed and no API spend. Every results file records the suite digest, so a number ties to the exact tasks that produced it."
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Design doc",
+        "done": true
+      },
+      {
+        "name": "MCP proxy with tracing",
+        "done": false
+      },
+      {
+        "name": "Policy engine and output sanitizer",
+        "done": false
+      },
+      {
+        "name": "Fault injection and record and replay",
+        "done": false
+      },
+      {
+        "name": "Robustness benchmark and results",
+        "done": false
+      }
+    ],
+    "stack": [
+      "Go",
+      "MCP",
+      "OpenTelemetry",
+      "SQLite",
+      "Python"
+    ],
+    "links": {
+      "repo": "https://github.com/HridaySainathuni/toolgate-mcp"
+    },
+    "updated": "2026-12"
   }
 ]
