@@ -517,5 +517,65 @@
       "repo": "https://github.com/HridaySainathuni/toolgate-mcp"
     },
     "updated": "2026-12"
+  },
+  {
+    "slug": "relay-agent-runtime",
+    "title": "Relay",
+    "status": "in-progress",
+    "featured": false,
+    "summary": "Durable execution for LLM agents. Every step is journaled before it runs, so a crash mid-run resumes without repeating side effects or re-billing model calls.",
+    "problem": "Agent runs die mid-step and restart from scratch, repeating emails, charges, and paid model calls. Relay journals intent before execution and outcomes after, so resume replays what already happened instead of redoing it.",
+    "built": [
+      "Go step journal on BoltDB with deduplicating appends, divergence rejection on input-hash mismatch, reconciliation states, and lease fencing tokens.",
+      "Python SDK with step and side-effect tool decorators. Recorded model responses replay on resume with zero extra model calls.",
+      "gRPC coordinator wrapping the journal, and a 20-step demo agent ending in a mock email send. A process-kill test SIGKILLs a run mid-step, resumes in a second process, and asserts each side effect ran exactly once."
+    ],
+    "highlights": [
+      "SIGKILL mid-step, resume, side effects exactly once",
+      "Recorded model replay, zero extra calls on resume"
+    ],
+    "decisions": [
+      {
+        "title": "Journal before execute",
+        "body": "Intent is durable before a tool runs, with an idempotency key derived from the step. On resume, a recorded outcome replays, a pending intent reconciles, and divergence halts instead of guessing."
+      },
+      {
+        "title": "Single-node first, Raft next",
+        "body": "Week 2 ships single-node resume with real kill tests. The Raft-replicated journal behind the same interface is the next milestone, not a claim made early."
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Design doc",
+        "done": true
+      },
+      {
+        "name": "Step journal and single-node resume",
+        "done": true
+      },
+      {
+        "name": "Raft-replicated journal and leader-kill chaos",
+        "done": false
+      },
+      {
+        "name": "OpenTelemetry trace per run",
+        "done": false
+      },
+      {
+        "name": "Chaos benchmark and results",
+        "done": false
+      }
+    ],
+    "stack": [
+      "Go",
+      "Python",
+      "gRPC",
+      "BoltDB",
+      "Raft"
+    ],
+    "links": {
+      "repo": "https://github.com/HridaySainathuni/relay-agent-runtime"
+    },
+    "updated": "2026-12"
   }
 ]
