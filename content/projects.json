@@ -66,11 +66,12 @@
       "It loads JSONL trace files and LangSmith dataset exports into one shared record type, so the same traces can be scored by any judge.",
       "Two judges score each trace through the same Judge protocol: one for relevance and one for grounding. Each takes a trace and returns a verdict plus a rationale, with the prompt and model configurable.",
       "It installs cleanly with pip, and the judgecheck command runs after install, so the CLI works straight from a fresh environment.",
-      "Worked examples ship six sample traces labelled sample and an offline script that produces the report with no API key. One sample shows where the keyword judge cannot catch an invented claim, stated plainly."
+      "Worked examples ship six sample traces labelled sample and an offline script that produces the report with no API key. One sample shows where the keyword judge cannot catch an invented claim, stated plainly.",
+      "A composite GitHub Action runs JudgeCheck on a trace file in CI, posts pass rate and Wilson interval to the step summary, and fails the job below a threshold input."
     ],
     "highlights": [
       "Reliability checks: perturbation stability and cross-judge agreement with Cohen's kappa",
-      "39 tests and CI on every pull request with offline worked examples",
+      "59 tests and CI on every pull request with offline worked examples",
       "CLI that runs judges over a trace file and writes a static HTML report",
       "Statistics with Wilson intervals and Cohen's kappa"
     ],
@@ -111,6 +112,10 @@
       },
       {
         "name": "Packaging",
+        "done": true
+      },
+      {
+        "name": "GitHub Action",
         "done": true
       }
     ],
