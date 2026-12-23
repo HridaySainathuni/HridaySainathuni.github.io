@@ -67,7 +67,8 @@
       "Two judges score each trace through the same Judge protocol: one for relevance and one for grounding. Each takes a trace and returns a verdict plus a rationale, with the prompt and model configurable.",
       "It installs cleanly with pip, and the judgecheck command runs after install, so the CLI works straight from a fresh environment.",
       "Worked examples ship six sample traces labelled sample and an offline script that produces the report with no API key. One sample shows where the keyword judge cannot catch an invented claim, stated plainly.",
-      "A composite GitHub Action runs JudgeCheck on a trace file in CI, posts pass rate and Wilson interval to the step summary, and fails the job below a threshold input."
+      "A composite GitHub Action runs JudgeCheck on a trace file in CI, posts pass rate and Wilson interval to the step summary, and fails the job below a threshold input.",
+      "A React and Redux Toolkit trace explorer loads a sample report fixture labelled sample data, with Redux state for judge selection and text and verdict filtering. Reducer, selector, and component tests run offline."
     ],
     "highlights": [
       "Reliability checks: perturbation stability and cross-judge agreement with Cohen's kappa",
@@ -117,10 +118,16 @@
       {
         "name": "GitHub Action",
         "done": true
+      },
+      {
+        "name": "React and Redux trace explorer",
+        "done": true
       }
     ],
     "stack": [
-      "Python"
+      "Python",
+      "React",
+      "Redux Toolkit"
     ],
     "links": {
       "repo": "https://github.com/HridaySainathuni/judgecheck"
