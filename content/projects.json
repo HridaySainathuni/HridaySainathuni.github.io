@@ -541,11 +541,13 @@
     "built": [
       "Go step journal on BoltDB with deduplicating appends, divergence rejection on input-hash mismatch, reconciliation states, and lease fencing tokens.",
       "Python SDK with step and side-effect tool decorators. Recorded model responses replay on resume with zero extra model calls.",
-      "gRPC coordinator wrapping the journal, and a 20-step demo agent ending in a mock email send. A process-kill test SIGKILLs a run mid-step, resumes in a second process, and asserts each side effect ran exactly once."
+      "gRPC coordinator wrapping the journal, and a 20-step demo agent ending in a mock email send. A process-kill test SIGKILLs a run mid-step, resumes in a second process, and asserts each side effect ran exactly once.",
+      "Raft-replicated journal across 3 nodes: appends and run leases go through the Raft log, writes and replay reads are leader-only with a leader hint for followers, and a lagging node catches up by log or FSM snapshot. A leader-kill test kills the leader after a mock email effect and before its outcome commits; resume on the new leader reconciles by idempotency key and completes with exactly one effect."
     ],
     "highlights": [
       "SIGKILL mid-step, resume, side effects exactly once",
-      "Recorded model replay, zero extra calls on resume"
+      "Recorded model replay, zero extra calls on resume",
+      "Leader kill mid-run, resume on new leader, effect exactly once"
     ],
     "decisions": [
       {
@@ -553,8 +555,8 @@
         "body": "Intent is durable before a tool runs, with an idempotency key derived from the step. On resume, a recorded outcome replays, a pending intent reconciles, and divergence halts instead of guessing."
       },
       {
-        "title": "Single-node first, Raft next",
-        "body": "Week 2 ships single-node resume with real kill tests. The Raft-replicated journal behind the same interface is the next milestone, not a claim made early."
+        "title": "Single-node first, then Raft behind the same interface",
+        "body": "Week 2 shipped single-node resume with real kill tests. The Raft-replicated journal then landed behind the same coordinator interface, so the SDK surface did not change when replication arrived. Restart replay safety is explicit: the applied Raft log index is recorded in the same database transaction as each journal operation, so replaying the log cannot re-grant a lease or duplicate a record."
       }
     ],
     "milestones": [
@@ -567,8 +569,8 @@
         "done": true
       },
       {
-        "name": "Raft-replicated journal and leader-kill chaos",
-        "done": false
+        "name": "Raft-replicated journal and leader-kill resume",
+        "done": true
       },
       {
         "name": "OpenTelemetry trace per run",
