@@ -349,7 +349,8 @@
       "Serving load test at 1 to 64 concurrent clients: 311 requests per second at one client, flat throughput with latency climbing under concurrency, zero errors. One Python process is the bottleneck, stated plainly in the README.",
       "Always-valid sequential A/B testing with a mixture sequential probability ratio test lets you peek after every batch and stop early without inflating false positives. In simulation, naive repeated t-test peeking reached a 32.7 percent false-positive rate versus 1.9 percent for the always-valid mSPRT, with power 76.8 percent versus 94.3 percent for a single final read.",
       "Drift and calibration monitoring watches feature distributions with population stability index and predicted versus actual click rate by segment. In simulation, six stable days raised no alerts, and a drifted day flagged user history and bid features at PSI 0.59 and 0.55 with overall calibration at 1.48, while the control feature stayed clean.",
-      "Streaming feature updates apply decayed counts from the impression stream and match batch point-in-time features to 4.7e-16 max error in simulation, at 252k events per second. Not served yet, the decayed definition needs a retrain before adoption."
+      "Streaming feature updates apply decayed counts from the impression stream and match batch point-in-time features to 4.7e-16 max error in simulation, at 252k events per second. Not served yet, the decayed definition needs a retrain before adoption.",
+      "ONNX int8 quantization measured for the server and mobile tree models: dynamic quantization does not apply to TreeEnsemble graphs and fails on both, an int8 grid over thresholds and leaf weights keeps AUC parity in simulation with no size or latency saving, and dropping the unused hitrates attribute cuts 13 percent of both files with zero prediction change."
     ],
     "highlights": [
       "0.806 AUC, ceiling 0.838 from the true click model",
