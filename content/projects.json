@@ -543,12 +543,14 @@
       "Go step journal on BoltDB with deduplicating appends, divergence rejection on input-hash mismatch, reconciliation states, and lease fencing tokens.",
       "Python SDK with step and side-effect tool decorators. Recorded model responses replay on resume with zero extra model calls.",
       "gRPC coordinator wrapping the journal, and a 20-step demo agent ending in a mock email send. A process-kill test SIGKILLs a run mid-step, resumes in a second process, and asserts each side effect ran exactly once.",
-      "Raft-replicated journal across 3 nodes: appends and run leases go through the Raft log, writes and replay reads are leader-only with a leader hint for followers, and a lagging node catches up by log or FSM snapshot. A leader kill test kills the leader after a mock email effect and before its outcome commits. Resume on the new leader reconciles by idempotency key and completes with exactly one effect."
+      "Raft-replicated journal across 3 nodes: appends and run leases go through the Raft log, writes and replay reads are leader-only with a leader hint for followers, and a lagging node catches up by log or FSM snapshot. A leader kill test kills the leader after a mock email effect and before its outcome commits. Resume on the new leader reconciles by idempotency key and completes with exactly one effect.",
+      "Chaos benchmark harness: 50 full demo runs with the Raft leader killed at a seeded random step, including 14 kills after the email effect and before its outcome committed. Measured 0 duplicate side effects, 100% completion, 0 model tokens re-spent, recovery p50 1698.8 ms and p99 2736.6 ms with raw per-run JSON committed. The 1,000-run headline set under Docker Compose is still to come."
     ],
     "highlights": [
       "SIGKILL mid-step, resume, side effects exactly once",
       "Recorded model replay, zero extra calls on resume",
-      "Leader kill mid-run, resume on new leader, effect exactly once"
+      "Leader kill mid-run, resume on new leader, effect exactly once",
+      "50 chaos leader-kill runs, 0 duplicates, 0 tokens re-spent"
     ],
     "decisions": [
       {
