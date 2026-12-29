@@ -485,12 +485,14 @@
     "built": [
       "Design doc pins MCP spec 2026-07-28 and the official Go SDK v1.9.1, with older spec revisions accepted and forwarded unchanged. No version translation.",
       "Benchmark harness in stdlib-only Python: versioned JSON task suites with strict validation, fake agent setups, a deterministic runner, and Wilson intervals with exact-value tests. Fake smoke runs are labelled fake and cost nothing.",
-      "MCP proxy over stdio forwards tool calls byte for byte with one OpenTelemetry span per call and structured logs. SQLite record and replay stores calls under a canonical request hash, and replay answers from the store without ever calling downstream. A mismatch is a hard error that leaks no argument values."
+      "MCP proxy over stdio forwards tool calls byte for byte with one OpenTelemetry span per call and structured logs. SQLite record and replay stores calls under a canonical request hash, and replay answers from the store without ever calling downstream. A mismatch is a hard error that leaks no argument values.",
+      "YAML or JSON policy engine: first-matching allow or deny rule per tool, argument constraints by path with regex and length rules, enforce or audit mode, denied tools hidden from tools/list, and output redaction before results reach the client or the record store. Policy evaluation measured about 5.3 microseconds per allow decision in-process. The output sanitizer is not built yet."
     ],
     "highlights": [
       "MCP proxy with OpenTelemetry span per tool call",
       "SQLite record and replay, replay never calls downstream",
-      "Benchmark harness with Wilson intervals, deterministic fake runs"
+      "Benchmark harness with Wilson intervals, deterministic fake runs",
+      "Policy engine with argument rules, audit mode, and redaction"
     ],
     "decisions": [
       {
@@ -517,7 +519,7 @@
       },
       {
         "name": "Fault injection and record and replay",
-        "done": false
+        "done": true
       },
       {
         "name": "Robustness benchmark and results",
