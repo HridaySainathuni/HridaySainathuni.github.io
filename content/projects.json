@@ -552,8 +552,9 @@
       "Python SDK with step and side-effect tool decorators. Recorded model responses replay on resume with zero extra model calls.",
       "gRPC coordinator wrapping the journal, and a 20-step demo agent ending in a mock email send. A process-kill test SIGKILLs a run mid-step, resumes in a second process, and asserts each side effect ran exactly once.",
       "Raft-replicated journal across 3 nodes: appends and run leases go through the Raft log, writes and replay reads are leader-only with a leader hint for followers, and a lagging node catches up by log or FSM snapshot. A leader kill test kills the leader after a mock email effect and before its outcome commits. Resume on the new leader reconciles by idempotency key and completes with exactly one effect.",
-      "Chaos benchmark harness: 200 full demo runs with the Raft leader killed at a seeded random step, including 55 kills after the email effect and before its outcome committed, all reconciled by idempotency key. Measured 0 duplicate side effects, 100% completion, 0 model tokens re-spent, recovery p50 1680.0 ms and p99 2828.9 ms with raw per-run JSON committed. Kills are in-process Raft shutdowns. The 1,000-run headline set and 200+ SIGKILL runs under Docker Compose are still to come.",
-      "OpenTelemetry tracing with one trace per run across restarts. The trace ID persists in the journal run record, so a resumed run joins its original trace. Spans cover steps, tool intent to outcome, and model intent to completion, with stdout or OTLP export by environment config. The demo runner emits its own lifetime, step, model, and tool spans, with replayed steps marked as replays and a reconciled email intent marked separately."
+      "Chaos benchmark harness: 200 full demo runs with the Raft leader killed at a seeded random step, including 55 kills after the email effect and before its outcome committed, all reconciled by idempotency key. Measured 0 duplicate side effects, 100% completion, 0 model tokens re-spent, recovery p50 1680.0 ms and p99 2828.9 ms with raw per-run JSON committed. Kills are in-process Raft shutdowns. The 1,000-run headline set and 200+ SIGKILL runs are still to come.",
+      "OpenTelemetry tracing with one trace per run across restarts. The trace ID persists in the journal run record, so a resumed run joins its original trace. Spans cover steps, tool intent to outcome, and model intent to completion, with stdout or OTLP export by environment config. The demo runner emits its own lifetime, step, model, and tool spans, with replayed steps marked as replays and a reconciled email intent marked separately.",
+      "Docker Compose 3-node coordinator cluster: one named Raft data volume per node, gRPC and Prometheus metrics on localhost ports, tracing environment per node, and a leader-kill runbook with no restart policy so a killed leader stays dead until restarted on its volume. Wiring is pinned by validation script and Go tests, and the same flags were smoked as three local processes with a leader SIGKILL and rejoin. The cluster has not run end to end under Docker yet."
     ],
     "highlights": [
       "SIGKILL mid-step, resume, side effects exactly once",
@@ -598,11 +599,12 @@
       "Python",
       "gRPC",
       "BoltDB",
-      "Raft"
+      "Raft",
+      "Docker Compose"
     ],
     "links": {
       "repo": "https://github.com/HridaySainathuni/relay-agent-runtime"
     },
-    "updated": "2026-12"
+    "updated": "2027-01"
   }
 ]
